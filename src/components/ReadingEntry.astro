@@ -13,7 +13,7 @@ const articles = (await Promise.all(SECTION_KEYS.map(async section => {
     <a href="/outlook/">未来展望</a><a href="/resources/">资源与结果来源</a>
     <a href="/about/">关于我们</a>
   </nav>
-  <p>当前完成 SVM 基线与批次混杂检查。深度模型属于后续规划，研究结果不作临床诊断依据。</p>
+  <p>已完成 SVM 和 EEGNet 两个阶段，MLP 已跳过。下一阶段围绕 EEG 情绪识别学习 Transformer 与 Mamba。</p>
   <ul>{articles.map(a => <li><a href={a.href}>{a.title}</a> <small>· {a.section}</small></li>)}</ul>
 </details>
 <style>

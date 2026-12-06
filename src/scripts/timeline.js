@@ -26,17 +26,17 @@ export function initTimeline() {
             '但它<b>没有结构先验</b> —— 打乱输入的时间点，结果也跟着乱。'],
       gain:'引入反向传播：特征不再靠人设计，端到端一起学。这是所有深度模型的起点。',
       cost:'没有结构先验。把输入的时间点随便打乱，MLP 的结果也只是跟着打乱 —— 它不知道「相邻」意味着什么。',
-      eeg:'几乎不单独用于原始波形，一般只作为最后的分类头（Global Pooling → Linear → 2 类）。',
+      eeg:'本项目跳过独立 MLP 实验，从 SVM 直接进入 EEGNet 卷积基线。',
       tags:['全连接','反向传播','无结构先验'],
       arts:[]},
 
-    { gen:3, model:'1D-CNN / EEGNet', cn:'卷积网络', color:'#a96fe6', band:'α · 提速',
+    { gen:3, model:'EEGNet', cn:'卷积网络', color:'#a96fe6', band:'α · 提速',
       one:'只看眼前一小段 —— 但看得又快又准。',
       body:['把<b>「局部性」和「平移不变性」写进结构</b>；参数量与序列长度无关，可完全并行。',
             '但<b>感受野有限</b> —— 覆盖 512 点要堆很多层。'],
       gain:'第一次把「局部性」和「平移不变性」写进网络结构：同一个波形模式出现在哪都识别得出。参数量与序列长度无关。',
       cost:'感受野有限。要覆盖 512 个点得堆很多层；对真正隔得远的两个事件仍然无力。',
-      eeg:'EEGNet 是最该先跑的深度基线：时间卷积 → 空间深度卷积 → 可分离卷积，参数量只有几千。',
+      eeg:'卷积基线已完成。62 名被试五折评估，汇合准确率 85.5%、AUC 0.904。下方阶段报告记录了数据、条件融合与结果限制。',
       tags:['权值共享','感受野','深度可分离卷积'],
       arts:[]},
 
@@ -384,7 +384,7 @@ export function initTimeline() {
     status.setAttribute('text-anchor','middle'); status.setAttribute('fill',progress.color);
     status.setAttribute('font-size','11'); status.setAttribute('pointer-events','none');
     status.textContent = progress.key === 'completed' ? '✓ 已完成' : progress.label;
-    if (progress.key === 'completed') grp.appendChild(status);
+    if (progress.key !== 'planned') grp.appendChild(status);
     const hit = document.createElementNS(NS,'circle');
     hit.setAttribute('cx',x); hit.setAttribute('cy',y); hit.setAttribute('r','30');
     hit.setAttribute('fill','transparent'); grp.appendChild(hit);
@@ -500,7 +500,7 @@ export function initTimeline() {
     const items = g.arts.slice(0,2).map((a) =>
       `<button type="button" class="chip ${a.t}" data-g="${i}"><i></i>${escapeHtml(a.s)}</button>`).join('');
     C.kg.innerHTML = head + items +
-      `<button type="button" class="chip more" data-g="${i}">${g.arts.length ? `查看已发布 ${g.arts.length} 篇` : "查看模型规划"} →</button>`;
+      `<button type="button" class="chip more" data-g="${i}">${g.arts.length ? `查看已发布 ${g.arts.length} 篇` : "查看模型详情"} →</button>`;
     card.classList.remove('zoomin'); void card.offsetWidth; card.classList.add('zoomin');
 
     nodeEls.forEach((n, j) => {
@@ -636,7 +636,7 @@ export function initTimeline() {
     D.kglist.innerHTML = g.arts.length ? g.arts.map((a) =>
       `<li><a href="${escapeHtml(a.href)}"><i class="${a.t}"></i>` +
       `<span class="ty">${TYPE[a.t].name}</span>` +
-      `<span class="ti">${escapeHtml(a.title)}</span><span class="arw">→</span></a></li>`).join('') : '<li><a href="/outlook/roadmap-svm-to-mamba/">规划阶段 · 查看学习与实验路线 →</a></li>';
+      `<span class="ti">${escapeHtml(a.title)}</span><span class="arw">→</span></a></li>`).join('') : '<li><a href="/outlook/roadmap-svm-to-mamba/">查看学习与实验路线 →</a></li>';
   }
   D.kglist.addEventListener('click', (e) => {
     const li = e.target.closest('li[data-href]');

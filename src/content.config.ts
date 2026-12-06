@@ -8,6 +8,7 @@ const articleSchema = z.object({
   date: z.coerce.date(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
+  timelineGeneration: z.number().int().min(1).max(8).optional(),
   timelinePhase: z.enum(['pre-svm']).optional(),
   timelineLabel: z.string().max(12).optional(),
 
